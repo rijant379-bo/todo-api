@@ -1,0 +1,34 @@
+@base = http://localhost:3000/api/tasks
+
+### Create
+POST {{base}}
+Content-Type: application/json
+
+{ "title": "Finish assignment", "description": "REST API", "dueDate": "2026-12-20" }
+
+### Create (invalid, expect 400)
+POST {{base}}
+Content-Type: application/json
+
+{ "description": "No title" }
+
+### Get all
+GET {{base}}
+
+### Get completed only
+GET {{base}}?completed=true
+
+### Get one (replace ID)
+GET {{base}}/6b1eb31631fe3921f533230c
+
+### Update
+PATCH {{base}}/6b1eb31631fe3921f533230c
+Content-Type: application/json
+
+{ "isCompleted": true }
+
+### Delete
+DELETE {{base}}/6b1eb31631fe3921f533230c
+
+### Get one (fake ID, expect 404)
+GET {{base}}/000000000000000000000000
